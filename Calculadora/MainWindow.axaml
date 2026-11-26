@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="480"
+        x:Class="Calculadora.MainWindow"
+        Title="Calculadora" Width="320" Height="480" CanResize="False"
+        KeyDown="Window_KeyDown">
+
+  <!-- Los estilos del paso 3 van aquí, dentro de <Window.Styles> -->
+  <Window.Styles>
+    <Style Selector="Button">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="Margin" Value="3"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.digito">
+        <Setter Property="Background" Value="#424242"/>
+    </Style>
+    <Style Selector="Button.digito:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#616161"/>
+    </Style>
+
+    <Style Selector="Button.operacion">
+        <Setter Property="Background" Value="#FF9800"/>
+    </Style>
+    <Style Selector="Button.operacion:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#FFB74D"/>
+    </Style>
+
+    <Style Selector="Button.borrar">
+        <Setter Property="Background" Value="#E53935"/>
+    </Style>
+    <Style Selector="Button.borrar:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#EF5350"/>
+    </Style>
+  </Window.Styles>
+
+  <!--El diseño de la interfaz-->
+  <Grid RowDefinitions="Auto,*" Margin="10">
+    <Border Grid.Row="0" Background="#212121" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+      <TextBlock x:Name="Pantalla" Text="0" FontSize="36"
+                 HorizontalAlignment="Right" Foreground="White"/>
+    </Border>
+
+    <Grid Grid.Row="1" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*,*">
+      <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="C"  Classes="borrar" Click="C_Click"/>
+      <Button Grid.Row="0" Grid.Column="2" Content="CE" Classes="borrar" Click="CE_Click"/>
+      <Button Grid.Row="0" Grid.Column="3" Content="÷"  Classes="operacion" Tag="/" Click="Operacion_Click"/>
+
+      <Button Grid.Row="1" Grid.Column="0" Content="7" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="1" Grid.Column="1" Content="8" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="1" Grid.Column="2" Content="9" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="1" Grid.Column="3" Content="×" Classes="operacion" Tag="*" Click="Operacion_Click"/>
+
+      <Button Grid.Row="2" Grid.Column="0" Content="4" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="2" Grid.Column="1" Content="5" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="2" Grid.Column="2" Content="6" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="2" Grid.Column="3" Content="−" Classes="operacion" Tag="-" Click="Operacion_Click"/>
+
+      <Button Grid.Row="3" Grid.Column="0" Content="1" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="3" Grid.Column="1" Content="2" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="3" Grid.Column="2" Content="3" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="3" Grid.Column="3" Content="+" Classes="operacion" Tag="+" Click="Operacion_Click"/>
+
+      <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="0" Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="4" Grid.Column="2" Content="." Classes="digito" Click="Digito_Click"/>
+      <Button Grid.Row="4" Grid.Column="3" Content="=" Classes="operacion" Click="Igual_Click"/>
+    </Grid>
+  </Grid>
+</Window>
